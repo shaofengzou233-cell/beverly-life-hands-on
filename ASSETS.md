@@ -23,4 +23,4 @@ Use case: illustration-story. Asset: transparent character sprite for a glamorou
 
 本版复用三张场景 JPEG（原版转换质量 78）。当前主要使用 apartment.jpg 与 mansion.jpg；party.jpg 保留供后续场景衔接。人物原图保留在本地，本次网页不加载。
 
-为降低公网首次载入时间，本版新增 apartment-lite.jpg 与 mansion-lite.jpg，等比缩小为 900×600、JPEG 质量 35，不改动场景内容。build.cjs 将两张小图内联到 index.html，避免单独图片请求迟迟不返回。大图继续保留。
+为降低公网首次载入时间，本版新增 apartment-lite.jpg 与 mansion-lite.jpg，等比缩小为 900×600、JPEG 质量 35，不改动场景内容。两张 900px 小图在后台加载。另提供 400px、质量 22 的 preview JPEG 内联到 HTML，首次即有场景显示，不等待清晰图。大图继续保留。
