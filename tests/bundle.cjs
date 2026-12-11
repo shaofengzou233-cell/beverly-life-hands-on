@@ -1,0 +1,2 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync(__dirname+'/../index.html','utf8');const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];assert.equal(scripts.length,2);for(const v of scripts)new vm.Script(v[1]);assert(scripts[1][1].includes("money=v=>'$'+"));assert(scripts[1][1].startsWith('(function(){'));console.log('PASS bundled scripts preserve literal dollars and isolate browser globals');
